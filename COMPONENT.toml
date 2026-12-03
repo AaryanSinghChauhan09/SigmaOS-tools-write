@@ -3,8 +3,8 @@ name = "SigmaOS-tools-omawrite"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omawrite - Writing and text editor (omacom/omawrite parity)"
-upstream = ["https://github.com/omacom/omawrite"]
+description = "SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/omawrite"]
 
 [contract]
 provides = ["doc-model", "markdown-io", "writing-stats"]

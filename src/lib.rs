@@ -1,7 +1,7 @@
 //! SigmaOS tools-omawrite component.
 //!
-//! Rust implementation of `omacom/omawrite`: "the essence of writing" —
-//! Omarchy's minimalist markdown writing tool.
+//! Rust implementation of `AaryanSinghChauhan09/omawrite`: "the essence of writing" —
+//! SigmaOS's minimalist markdown writing tool.
 //!
 //! This port implements the document model the editor manipulates:
 //! block-structured documents (headings, paragraphs, quotes, code,
