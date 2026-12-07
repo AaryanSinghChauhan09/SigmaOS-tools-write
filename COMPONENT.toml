@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-tools-omawrite"
+name = "SigmaOS-tools-write"
 tier = 2
 stability = "beta"
 language = "rust"
