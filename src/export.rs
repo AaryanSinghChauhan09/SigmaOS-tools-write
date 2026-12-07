@@ -123,9 +123,9 @@ fn inline_html(text: &str) -> String {
                 if let Some(close) = rest.find(']') {
                     let inner = &rest[1..close];
                     let after = &rest[close + 1..];
-                    if after.starts_with('(') {
-                        if let Some(url_end) = after[1..].find(')') {
-                            let url = &after[1..1 + url_end];
+                    if let Some(inner_url) = after.strip_prefix('(') {
+                        if let Some(url_end) = inner_url.find(')') {
+                            let url = &inner_url[..url_end];
                             out.push_str(&format!(
                                 "<a href=\"{}\">{}</a>",
                                 esc(url),

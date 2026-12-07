@@ -125,10 +125,10 @@ pub fn parse_document(text: &str) -> Document {
         let line = lines[i];
         let t = line.trim();
         // Fenced code
-        if t.starts_with("```") {
+        if let Some(fence) = t.strip_prefix("```") {
             flush_para(&mut doc, &mut para_buf);
             list_kind = None;
-            let lang = t[3..].trim().to_string();
+            let lang = fence.trim().to_string();
             let mut code = String::new();
             i += 1;
             while i < lines.len() && !lines[i].trim().starts_with("```") {
