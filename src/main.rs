@@ -1,17 +1,17 @@
-//! omawrite — minimalist markdown writing tool CLI.
+//! sigmaos-tools-write — minimalist markdown writing tool CLI.
 
-use sigmaos_tools_omawrite::{reading_stats, Document};
+use sigmaos_tools_write::{reading_stats, Document};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() {
-        eprintln!("usage: omawrite <file.md> [--stats]");
+        eprintln!("usage: sigmaos-tools-write <file.md> [--stats]");
         std::process::exit(1);
     }
     let text = match std::fs::read_to_string(&args[0]) {
         Ok(t) => t,
         Err(e) => {
-            eprintln!("omawrite: {e}");
+            eprintln!("sigmaos-tools-write: {e}");
             std::process::exit(1);
         }
     };

@@ -1,6 +1,6 @@
-//! Integration tests for sigmaos-tools-omawrite.
+//! Integration tests for sigmaos-tools-sigmaos-tools-write.
 
-use sigmaos_tools_omawrite::*;
+use sigmaos_tools_write::*;
 
 #[test]
 fn test_roundtrip() {

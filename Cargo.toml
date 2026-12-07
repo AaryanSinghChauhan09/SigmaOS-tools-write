@@ -1,17 +1,13 @@
 [package]
-name = "sigmaos-tools-omawrite"
+name = "sigmaos-tools-write"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS tools-write component"
 
 [lib]
-name = "sigmaos_tools_omawrite"
+name = "sigmaos_tools_write"
 path = "src/lib.rs"
-
-[[bin]]
-name = "omawrite"
-path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"
