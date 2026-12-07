@@ -37,12 +37,22 @@ pub struct Block {
 impl Block {
     /// New paragraph.
     pub fn paragraph(text: impl Into<String>) -> Self {
-        Self { kind: BlockKind::Paragraph, text: text.into(), lang: String::new(), number: None }
+        Self {
+            kind: BlockKind::Paragraph,
+            text: text.into(),
+            lang: String::new(),
+            number: None,
+        }
     }
 
     /// New heading.
     pub fn heading(level: u8, text: impl Into<String>) -> Self {
-        Self { kind: BlockKind::Heading(level.min(6)), text: text.into(), lang: String::new(), number: None }
+        Self {
+            kind: BlockKind::Heading(level.min(6)),
+            text: text.into(),
+            lang: String::new(),
+            number: None,
+        }
     }
 }
 

@@ -40,7 +40,11 @@ fn render_block(b: &Block) -> String {
         }
         BlockKind::Quote => format!("<blockquote><p>{}</p></blockquote>", inline_html(&b.text)),
         BlockKind::Code => {
-            let cls = if b.lang.is_empty() { String::new() } else { format!(" class=\"language-{}\"", esc(&b.lang)) };
+            let cls = if b.lang.is_empty() {
+                String::new()
+            } else {
+                format!(" class=\"language-{}\"", esc(&b.lang))
+            };
             format!("<pre><code{}>{}</code></pre>", cls, esc(&b.text))
         }
         BlockKind::ListItem => format!("<ul><li>{}</li></ul>", inline_html(&b.text)),
@@ -61,7 +65,13 @@ fn inline_html(text: &str) -> String {
         // Find earliest delimiter among ` ** * [ ![
         let candidates = [
             ('`', rest.find('`')),
-            ('*', rest.find("**").map(|i| (i, true)).or_else(|| rest.find('*').map(|i| (i, false))).map(|(i,_)| i)),
+            (
+                '*',
+                rest.find("**")
+                    .map(|i| (i, true))
+                    .or_else(|| rest.find('*').map(|i| (i, false)))
+                    .map(|(i, _)| i),
+            ),
             ('[', rest.find('[')),
         ];
         let mut earliest: Option<(usize, char)> = None;
@@ -91,7 +101,10 @@ fn inline_html(text: &str) -> String {
             '*' => {
                 if rest.starts_with("**") {
                     if let Some(end) = rest[2..].find("**") {
-                        out.push_str(&format!("<strong>{}</strong>", inline_html(&rest[2..2 + end])));
+                        out.push_str(&format!(
+                            "<strong>{}</strong>",
+                            inline_html(&rest[2..2 + end])
+                        ));
                         rest = &rest[2 + end + 2..];
                     } else {
                         out.push_str("**");
@@ -113,7 +126,11 @@ fn inline_html(text: &str) -> String {
                     if after.starts_with('(') {
                         if let Some(url_end) = after[1..].find(')') {
                             let url = &after[1..1 + url_end];
-                            out.push_str(&format!("<a href=\"{}\">{}</a>", esc(url), inline_html(inner)));
+                            out.push_str(&format!(
+                                "<a href=\"{}\">{}</a>",
+                                esc(url),
+                                inline_html(inner)
+                            ));
                             rest = &after[1 + url_end + 1..];
                             continue;
                         }
@@ -129,7 +146,10 @@ fn inline_html(text: &str) -> String {
 }
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 /// Write HTML to a file.
@@ -145,7 +165,12 @@ mod tests {
         let mut d = Document::default();
         d.blocks.push(Block::heading(1, "Title"));
         d.blocks.push(Block::paragraph("Hello **bold** and `code`"));
-        d.blocks.push(Block { kind: BlockKind::Code, text: "fn main() {}".into(), lang: "rust".into(), number: None });
+        d.blocks.push(Block {
+            kind: BlockKind::Code,
+            text: "fn main() {}".into(),
+            lang: "rust".into(),
+            number: None,
+        });
         d
     }
 
@@ -162,7 +187,8 @@ mod tests {
     #[test]
     fn test_link() {
         let mut d = Document::default();
-        d.blocks.push(Block::paragraph("see [docs](https://example.com)"));
+        d.blocks
+            .push(Block::paragraph("see [docs](https://example.com)"));
         let html = render_fragment(&d);
         assert!(html.contains("<a href=\"https://example.com\">docs</a>"));
     }

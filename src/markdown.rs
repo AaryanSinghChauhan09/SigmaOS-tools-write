@@ -10,19 +10,28 @@ pub fn render_markdown(doc: &Document) -> String {
     for b in &doc.blocks {
         match b.kind {
             BlockKind::Heading(level) => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 out.push_str(&"#".repeat(level as usize));
                 out.push(' ');
                 out.push_str(&b.text);
                 out.push_str("\n\n");
             }
             BlockKind::Paragraph => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 out.push_str(&b.text);
                 out.push_str("\n\n");
             }
             BlockKind::Quote => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 for line in b.text.lines() {
                     out.push_str("> ");
                     out.push_str(line);
@@ -31,7 +40,10 @@ pub fn render_markdown(doc: &Document) -> String {
                 out.push('\n');
             }
             BlockKind::Code => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 out.push_str("```");
                 if !b.lang.is_empty() {
                     out.push_str(&b.lang);
@@ -45,7 +57,9 @@ pub fn render_markdown(doc: &Document) -> String {
             }
             BlockKind::ListItem => {
                 if !in_list || list_num != 0 {
-                    if in_list { out.push('\n'); }
+                    if in_list {
+                        out.push('\n');
+                    }
                     in_list = true;
                     list_num = 0;
                 }
@@ -55,7 +69,9 @@ pub fn render_markdown(doc: &Document) -> String {
             }
             BlockKind::OrderedItem => {
                 if !in_list || list_num == 0 {
-                    if in_list { out.push('\n'); }
+                    if in_list {
+                        out.push('\n');
+                    }
                     in_list = true;
                     list_num = b.number.unwrap_or(1);
                 }
@@ -65,11 +81,17 @@ pub fn render_markdown(doc: &Document) -> String {
                 list_num += 1;
             }
             BlockKind::Rule => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 out.push_str("---\n\n");
             }
             BlockKind::Image => {
-                if in_list { out.push('\n'); in_list = false; }
+                if in_list {
+                    out.push('\n');
+                    in_list = false;
+                }
                 out.push_str(&format!("![{}]\n\n", b.text));
             }
         }
@@ -128,7 +150,8 @@ pub fn parse_document(text: &str) -> Document {
         if (1..=6).contains(&hashes) && t[hashes..].starts_with(' ') {
             flush_para(&mut doc, &mut para_buf);
             list_kind = None;
-            doc.blocks.push(Block::heading(hashes as u8, t[hashes..].trim()));
+            doc.blocks
+                .push(Block::heading(hashes as u8, t[hashes..].trim()));
             i += 1;
             continue;
         }
@@ -136,7 +159,12 @@ pub fn parse_document(text: &str) -> Document {
         if t == "---" || t == "***" {
             flush_para(&mut doc, &mut para_buf);
             list_kind = None;
-            doc.blocks.push(Block { kind: BlockKind::Rule, text: String::new(), lang: String::new(), number: None });
+            doc.blocks.push(Block {
+                kind: BlockKind::Rule,
+                text: String::new(),
+                lang: String::new(),
+                number: None,
+            });
             i += 1;
             continue;
         }
@@ -210,5 +238,6 @@ pub fn parse_document(text: &str) -> Document {
 
 fn is_ordered(t: &str) -> bool {
     let digits: String = t.chars().take_while(|c| c.is_ascii_digit()).collect();
-    !digits.is_empty() && (t[digits.len()..].starts_with(". ") || t[digits.len()..].starts_with(") "))
+    !digits.is_empty()
+        && (t[digits.len()..].starts_with(". ") || t[digits.len()..].starts_with(") "))
 }

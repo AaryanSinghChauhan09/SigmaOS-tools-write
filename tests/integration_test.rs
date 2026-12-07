@@ -4,7 +4,8 @@ use sigmaos_tools_omawrite::*;
 
 #[test]
 fn test_roundtrip() {
-    let md = "# Title\n\nPara **bold** text.\n\n- a\n- b\n\n1. one\n2. two\n\n```rust\nfn x() {}\n```\n";
+    let md =
+        "# Title\n\nPara **bold** text.\n\n- a\n- b\n\n1. one\n2. two\n\n```rust\nfn x() {}\n```\n";
     let doc = Document::from_markdown(md);
     let out = doc.to_markdown();
     assert!(out.contains("# Title"));
