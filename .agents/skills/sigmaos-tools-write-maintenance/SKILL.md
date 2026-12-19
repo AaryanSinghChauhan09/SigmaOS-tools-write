@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-write-maintenance
-description: Maintain SigmaOS-tools-write (system): SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
+description: "Maintain SigmaOS-tools-write (system): SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)"
 ---
 
 # SigmaOS-tools-write Maintenance & Parity Skill
