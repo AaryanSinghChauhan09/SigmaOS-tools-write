@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `doc-model`, `markdown-io`, `writing-stats`
 
+## CLI
+
+```
+usage: sigmaos-tools-write <file.md> [--stats]
+```
+
 ## Next milestone
 
 Hardware and runtime integration
