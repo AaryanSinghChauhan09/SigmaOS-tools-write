@@ -4,7 +4,7 @@ SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite 
 
 ## Overview
 
-`SigmaOS-tools-write` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-tools-write` — SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
