@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-tools-write
 - **Description:** SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
-- **Implementation:** Rust crate — 7 source file(s), ~758 LOC
+- **Implementation:** Rust — 8 source file(s), ~792 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
