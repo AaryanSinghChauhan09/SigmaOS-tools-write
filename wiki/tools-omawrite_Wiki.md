@@ -4,7 +4,7 @@ SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite 
 
 ## Component contract
 
-- **Provides:** doc-model, markdown-io, writing-stats
+- **Provides:** `doc-model`, `markdown-io`, `writing-stats`
 - **Maturity:** Implemented
 - **Language:** rust
 
