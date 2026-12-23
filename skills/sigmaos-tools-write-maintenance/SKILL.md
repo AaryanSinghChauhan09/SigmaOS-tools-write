@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-write` code, tests, manifests, 
 |-------|-------|
 | **Name** | `SigmaOS-tools-write` |
 | **Kebab** | `tools-write` |
-| **Description** | SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity) |
+| **Description** | Writing and text editor (AaryanSinghChauhan09/omawrite parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

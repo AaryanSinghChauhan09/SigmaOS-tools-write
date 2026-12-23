@@ -1,10 +1,10 @@
 # SigmaOS-tools-write
 
-SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
+Writing and text editor (AaryanSinghChauhan09/omawrite parity)
 
 ## Overview
 
-`SigmaOS-tools-write` — SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity). It follows the fleet-wide
+`SigmaOS-tools-write` — Writing and text editor (AaryanSinghChauhan09/omawrite parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

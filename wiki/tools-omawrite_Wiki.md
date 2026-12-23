@@ -1,6 +1,6 @@
 # SigmaOS-tools-write Component Wiki
 
-SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
+Writing and text editor (AaryanSinghChauhan09/omawrite parity)
 
 ## Component contract
 

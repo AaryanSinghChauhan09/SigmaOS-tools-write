@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
+- **Description:** Writing and text editor (AaryanSinghChauhan09/omawrite parity)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tools-write` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

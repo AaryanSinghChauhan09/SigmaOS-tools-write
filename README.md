@@ -1,6 +1,6 @@
 # SigmaOS-tools-write
 
-- **Description:** SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)
+- **Description:** Writing and text editor (AaryanSinghChauhan09/omawrite parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~758 non-empty LOC
 - **Tests:** `tests/` present

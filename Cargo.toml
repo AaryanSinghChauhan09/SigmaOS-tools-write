@@ -3,7 +3,7 @@ name = "sigmaos-tools-write"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Tools omawrite - Writing and text editor (AaryanSinghChauhan09/omawrite parity)"
+description = "Writing and text editor (AaryanSinghChauhan09/omawrite parity)"
 
 [lib]
 name = "sigmaos_tools_write"
